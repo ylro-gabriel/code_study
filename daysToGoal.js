@@ -43,9 +43,9 @@ function weeksToTarget(target, startingJump, weeklyImprovement) {
   return weeks;
 }
 
-console.log(weeksToTarget(30, 20, 2)); // 5
-console.log(weeksToTarget(40, 20, 2)); // 10
-console.log(weeksToTarget(25, 20, 5)); // 1
+// console.log(weeksToTarget(30, 20, 2)); // 5
+// console.log(weeksToTarget(40, 20, 2)); // 10
+// console.log(weeksToTarget(25, 20, 5)); // 1
 
 /*
 What exactly should the function return?
@@ -67,4 +67,46 @@ when the totalHeight (of jump) is greater than or equal to the goal/target
 */
 
 // level 3
-//link : https://chatgpt.com/c/6b0c3f9a-c350-83ec-9958-3bba10ec8dc4
+function weeksToSave(target, startingSaving, weeklySavings, weeklyExpenses) {
+  let weeks = 0;
+  let total = startingSaving;
+
+  while (total < target) {
+    total += weeklySavings - weeklyExpenses;
+    weeks++;
+  }
+
+  return weeks;
+}
+
+// //test case
+// console.log(weeksToSave(1000, 100, 150, 50)); // expected: 9
+// console.log(weeksToSave(500, 200, 100, 25));
+// // Expected: 4
+
+//level 4
+function daysToServeGoal(target, firstDay, dailyIncrease) {
+  let totalServes = firstDay;
+  let days = 1; 
+  let dailyServes = firstDay;
+
+  while (totalServes < target) {
+    days++;
+    dailyServes += dailyIncrease;
+    totalServes += dailyServes;
+  }
+
+  return days;
+}
+
+//test case
+// console.log(daysToServeGoal(50, 5, 3)); // 5
+// console.log(daysToServeGoal(100, 10, 5)); // 5
+// console.log(daysToServeGoal(5, 5, 3)); // 1
+
+//level 5
+function daysToServingGoal(target, firstDayAttempts, firstDaySucess, dailyAttemptIncrease, dailySuccessIncrease){
+  
+}
+
+//link :https://chatgpt.com/c/6b0d8a59-1024-83ec-87b4-0bfaf3e24042
