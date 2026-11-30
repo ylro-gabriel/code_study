@@ -67,3 +67,4 @@ when the totalHeight (of jump) is greater than or equal to the goal/target
 */
 
 // level 3
+//link : https://chatgpt.com/c/6b0c3f9a-c350-83ec-9958-3bba10ec8dc4
