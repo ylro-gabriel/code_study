@@ -87,7 +87,7 @@ function weeksToSave(target, startingSaving, weeklySavings, weeklyExpenses) {
 //level 4
 function daysToServeGoal(target, firstDay, dailyIncrease) {
   let totalServes = firstDay;
-  let days = 1; 
+  let days = 1;
   let dailyServes = firstDay;
 
   while (totalServes < target) {
@@ -105,8 +105,61 @@ function daysToServeGoal(target, firstDay, dailyIncrease) {
 // console.log(daysToServeGoal(5, 5, 3)); // 1
 
 //level 5
-function daysToServingGoal(target, firstDayAttempts, firstDaySucess, dailyAttemptIncrease, dailySuccessIncrease){
-  
+function daysToServingGoal(
+  target,
+  firstDayAttempts,
+  firstDaySucess,
+  dailyAttemptIncrease,
+  dailySuccessIncrease,
+) {
+  let days = 1;
+  let totalAttempts = firstDayAttempts;
+  let totalSuccess = firstDaySucess;
+
+  let dailyAttempts = firstDayAttempts;
+  let dailySuccessful = firstDaySucess;
+
+  while (totalSuccess < target) {
+    days++;
+    dailyAttempts += dailyAttemptIncrease;
+    dailySuccessful += dailySuccessIncrease;
+
+    totalAttempts += dailyAttempts;
+    totalSuccess += dailySuccessful;
+  }
+
+  return days;
 }
+
+// console.log(daysToServingGoal(30, 20, 5, 5, 3)); // 4
+// console.log(daysToServingGoal(50, 20, 5, 5, 3)); // 5
+// console.log(daysToServingGoal(5, 20, 5, 5, 3));  // 1
+
+function daysToReachBlockGoal(
+  target,
+  firstDayAttempts,
+  firstDayBlocks,
+  dailyAttemptIncrease,
+  dailyBlockIncrease,
+) {
+  let days = 1;
+  let dailyAttempts = firstDayAttempts;
+  let dailyBlocks = firstDayBlocks;
+  let totalAttempts = firstDayAttempts;
+  let totalBlocks = firstDayBlocks;
+
+  while (totalBlocks < target) {
+    days++;
+    dailyAttempts += dailyAttemptIncrease;
+    dailyBlocks += dailyBlockIncrease;
+
+    totalAttempts += dailyAttempts;
+    totalBlocks += dailyBlocks;
+  }
+
+  return days;
+}
+
+console.log(daysToReachBlockGoal(25, 30, 4, 5, 3));
 
 //link :https://chatgpt.com/c/6b0d8a59-1024-83ec-87b4-0bfaf3e24042
