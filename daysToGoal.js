@@ -160,6 +160,35 @@ function daysToReachBlockGoal(
   return days;
 }
 
-console.log(daysToReachBlockGoal(25, 30, 4, 5, 3));
+// console.log(daysToReachBlockGoal(25, 30, 4, 5, 3));
+
+//level 6
+function analyzeServingPractice(firstDayServes, dailyIncrease, targetDays) {
+  let totalDays = 1; //because we start with firstDayServes
+  let dailyServes = firstDayServes;
+  let totalServes = firstDayServes; //accumulator
+  let qualifyingDays = 0;
+  let qualifyingServes = 0; //accumulator
+
+  while (totalDays < targetDays) {
+    totalDays++;
+    dailyServes += dailyIncrease;
+    totalServes += dailyServes;
+
+    if (dailyServes >= 10) {
+      qualifyingServes += dailyServes;
+      qualifyingDays++;
+    }
+  }
+
+  return {
+    totalDays,
+    totalServes,
+    qualifyingDays,
+    qualifyingServes,
+  };
+}
+
+console.log(analyzeServingPractice(6, 2, 5));
 
 //link :https://chatgpt.com/c/6b0d8a59-1024-83ec-87b4-0bfaf3e24042
