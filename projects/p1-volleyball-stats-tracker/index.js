@@ -12,6 +12,12 @@ const stats = {
   spikes: 0,
 };
 
+const blockStats = {
+  totalKills: 0,
+  totalErrors: 0,
+  totalAttempts: 0,
+};
+
 //menu function
 function showMenu() {
   console.log(`
@@ -35,7 +41,18 @@ function showMenu() {
       case "2":
         enterBlocks();
         break;
-
+      case "3":
+        enterDigs();
+        break;
+      case "4":
+        enterServes();
+        break;
+      case "5":
+        enterSets();
+        break;
+      case "6":
+        enterSpikes();
+        break;
       case "7":
         console.log("See you again!");
         rl.close();
@@ -110,4 +127,17 @@ function enterSpikes() {
     return;
   });
 }
+
+function blockEfficiency() {
+  rl.question("Enter total kills: ", (kills) => {
+    rl.question("Enter total errors: ", (errors) => {
+      rl.question("Enter total attempts: ", (attempts) => {
+        const numberOfKills = Number(kills);
+        const numberOfErrors = Number(errors);
+        const numberOfAttempts = Number(attempts);
+      });
+    });
+  });
+}
+
 showMenu();
