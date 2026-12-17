@@ -12,18 +12,21 @@ const stats = {
   spikes: 0,
 };
 
+const blockStats = {
+  totalKills: 0,
+  totalErrors: 0,
+  totalAttempts: 0,
+};
+
 //menu function
 function showMenu() {
   console.log(`
 
     Volleyball Statistics Tracker
-    1. Overall stats
-    2. Blocks
-    3. Digs
-    4. Serves
-    5. Sets
-    6. Spikes
-    7. Exit
+    1. Overall Stats
+    2. Enter Stats
+    3. Analyze Stats
+    4. Exit
 
         `);
   rl.question("Select an option: ", (option) => {
@@ -31,12 +34,13 @@ function showMenu() {
       case "1":
         viewOverallStats();
         break;
-
       case "2":
-        enterBlocks();
+        enterStats();
         break;
-
-      case "7":
+      case "3":
+        analyzeStats();
+        break;
+      case "4":
         console.log("See you again!");
         rl.close();
         break;
@@ -110,4 +114,126 @@ function enterSpikes() {
     return;
   });
 }
+
+function analyzeBlocks() {
+  rl.question("Enter total kills: ", (kills) => {
+    rl.question("Enter total errors: ", (errors) => {
+      rl.question("Enter total attempts: ", (attempts) => {
+        const numberOfKills = Number(kills);
+        const numberOfErrors = Number(errors);
+        const numberOfAttempts = Number(attempts);
+
+        //(block kills - block errors) / total blocks x 100
+        const blockEfficiency =
+          ((numberOfKills - numberOfErrors) / numberOfAttempts) * 100;
+        console.log(`Block efficiency: ${blockEfficiency}%`);
+        rl.question(`Enter '0' to exit: `, (input) => {
+          if (input === "0") {
+            analyzeStats();
+            return;
+          }
+        });
+      });
+    });
+  });
+}
+
+function analyzeDigs() {
+  //(successful digs / (successful digs + error digs)) x 100
+  console.log();
+  rl.question("Successful digs: ", (successfulDigs) => {
+    rl.question("Total attempts: ", (totalDigs) => {
+      const diggingEfficiency = (successfulDigs / totalDigs) * 100;
+      console.log(`Digging effiency: ${diggingEfficiency}%`);
+      rl.question(`Enter '0' to exit: `, (input) => {
+        if (input === "0") {
+          analyzeStats();
+          return;
+        }
+      });
+    });
+  });
+}
+
+function analyzeServes() {
+  //formula: (aces - errors / attempts )x100
+  rl.question("Aces: ", (aces) => {
+    rl.question("Errors: ", (errors) => {
+      rl.question("Total attemps: ", (totalAttempts) => {
+        const servingEfficiency = ((aces - errors) / totalAttempts) * 100;
+        console.log(`Serving efficiency: ${servingEfficiency}%`);
+        rl.question(`Enter '0' to exit: `, (input) => {
+          if (input === "0") {
+            analyzeStats();
+            return;
+          }
+        });
+      });
+    });
+  });
+}
+
+function enterStats() {
+  console.log(`
+    1. Blocks
+    2. Digs
+    3. Serves
+    4. Sets
+    5. Spikes
+    6. Exit`);
+  rl.question("Which stats to update? ", (choice) => {
+    switch (choice) {
+      case "1":
+        enterBlocks();
+        break;
+      case "2":
+        enterDigs();
+        break;
+      case "3":
+        enterServes();
+        break;
+      case "4":
+        enterSets();
+        break;
+      case "5":
+        enterSpikes;
+        break;
+      case "6":
+        showMenu();
+        break;
+      default:
+        console.log("Invalid. Try again.");
+        enterStats;
+        break;
+    }
+  });
+}
+
+function analyzeStats() {
+  console.log(`
+    Which stats to analyze?
+
+    1. Block
+    2. Digs
+    3. Serves
+    0. Exit
+    `);
+  rl.question("Enter Choice: ", (choice) => {
+    switch (choice) {
+      case "1":
+        analyzeBlocks();
+        break;
+      case "2":
+        analyzeDigs();
+        break;
+      case "3":
+        analyzeServes();
+        break;
+      case "0":
+        showMenu();
+        break;
+    }
+  });
+}
+
 showMenu();
